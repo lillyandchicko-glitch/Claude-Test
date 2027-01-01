@@ -6,7 +6,7 @@ const press=(btns,on)=>{btns.forEach(b=>b.setAttribute('aria-pressed',b===on));c
 
 /* ---------- Welten und Navigation ---------- */
 let world='start',secs=[];
-const fit=()=>{if(world==='start')return;$$('#'+world+' .fit').forEach(e=>{e.style.zoom=1;e.style.width='';if(innerWidth>900){const pad=e.closest('.stage')?110:innerHeight<=760?136:184;let z=Math.min(1,(innerHeight-pad)/e.scrollHeight);e.style.zoom=z;if(z<1&&!e.closest('.hero,.house,.case')){e.style.width=100/z+'%';e.style.maxWidth='none';const r=e.scrollHeight;z=Math.min(1,(innerHeight-pad)/r);e.style.zoom=z;e.style.width=100/z+'%'}}})};
+const fit=()=>{if(world==='start')return;if(world==='haus')batSize();$$('#'+world+' .fit').forEach(e=>{e.style.zoom=1;e.style.width='';if(innerWidth>900){const pad=e.closest('.stage')?110:innerHeight<=760?136:184;let z=Math.min(1,(innerHeight-pad)/e.scrollHeight);e.style.zoom=z;if(z<1&&!e.closest('.hero,.house,.case')){e.style.width=100/z+'%';e.style.maxWidth='none';const r=e.scrollHeight;z=Math.min(1,(innerHeight-pad)/r);e.style.zoom=z;e.style.width=100/z+'%'}}})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in')){e.target.classList.add('in');count(e.target)}}),{threshold:0,rootMargin:'0px 0px -22% 0px'});
 const cur=()=>{let b=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)b=i});return b};
 const go=i=>{const s=secs[Math.max(0,Math.min(secs.length-1,i))];if(s)scrollTo({top:s.offsetTop,behavior:still?'auto':'smooth'})};
@@ -90,7 +90,7 @@ const KWH=[,,7.3,11,14.7,18.4,22.1,25.8,29.4,33.1,36.8,40.5,44.2,47.9],KW=[,,3.5
 TW.forEach(t=>t.innerHTML='<img class="hd" alt="" src="'+HEAD+'">'+Array(9).fill('<img class="mo" alt="" src="'+MOD+'">').join('')+'<img class="bs" alt="" src="'+BASE+'">');
 let bn=0;const bat=n=>{if(n===bn)return;bn=n;const a=n>9?Math.ceil(n/2):n;[a,n-a].forEach((k,i)=>{TW[i].classList.toggle('zero',!k);$$('.mo',TW[i]).forEach((m,j)=>m.classList.toggle('no',j<9-k))});$('#kwh').textContent=de(KWH[n],1);$('#kwn').textContent=de(KW[n],1)+' kW Nennleistung';$('#batOut').textContent=n;br.value=n};
 const batScene=p=>bat(2+Math.round(cl((p-.04)/.9)*11));
-const batSize=()=>{const b=$('.towers'),h=b.clientHeight,w=innerWidth>900?innerWidth*.3:innerWidth*.8;if(h)b.style.setProperty('--u',Math.min(h/1545,w/1160))};new ResizeObserver(batSize).observe($('.towers'));
+const batSize=()=>{const b=$('.towers'),h=b.clientHeight,w=innerWidth>900?innerWidth*.3:innerWidth*.8;if(h)b.style.setProperty('--u',Math.min(h/1545,w/1160))};
 br.oninput=()=>{const s=$('.battery'),n=+br.value;scrollTo({top:s.offsetTop+(.04+(n-2)/11*.9)*(s.offsetHeight-innerHeight),behavior:'instant'})};bat(2);
 
 /* ---------- TS4-Szene ---------- */
