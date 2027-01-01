@@ -1,6 +1,7 @@
 import HEAD from './img/bat-head.webp';import MOD from './img/bat-mod.webp';import BASE from './img/bat-base.webp';
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
 const de=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+import {tr} from './lang.js';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.add('js');
 const press=(btns,on)=>{btns.forEach(b=>b.setAttribute('aria-pressed',b===on));const p=btns[0]&&btns[0].parentElement;if(p&&p.classList.contains('sl')){p.style.setProperty('--n',btns.length);p.style.setProperty('--i',Math.max(0,btns.indexOf(on)))}};
 
@@ -28,7 +29,7 @@ const scenes=()=>{requestAnimationFrame(scenes);if(world==='start'||document.hid
   const f=$('.frame',s);if(f&&!still){const k=Math.max(cl((t-y)/H),cl(1-(t+h-y)/H));f.style.clipPath=k<.002?'none':`inset(${k*5}% ${k*9}% round ${Math.min(1,k*6)*46}px)`;$('.bg',s).style.transform=`translateY(${(y-t)*.085}px)`}
   if(s.classList.contains('pin')){const p=cl((soft-t)/(h-H));s.classList.contains('ts')?tsScene(s,p):batScene(p)}
   if(s.classList.contains('app')&&!still){const q=cl((t-soft)/H,-1,1);$('.fit>img',s).style.transform=`rotateY(${-q*38-8*(1-Math.abs(q))}deg) rotateX(${q*16}deg) translateY(${q*60}px)`}}};
-const count=s=>{if(still)return;$$('[data-n]',s).forEach(e=>{const n=+e.dataset.n,u=e.textContent.replace(/^\d+/,''),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300);e.textContent=Math.round(n*(1-(1-k)**4))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+const count=s=>{if(still)return;$$('[data-n]',s).forEach(e=>{const n=+e.dataset.n,u=e.dataset.u??=e.textContent.includes('%')?' %':'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300);e.textContent=Math.round(n*(1-(1-k)**4))+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
 
 /* ---------- Luftbild mit echten Modulen ---------- */
 // Ecken im Foto (oben links, oben rechts, unten rechts, unten links), Spalten, Zeilen
@@ -109,7 +110,17 @@ const FN={o:'Optimieren',m:'Überwachen',a:'Abschalten'},VR=[['oma','#ffe600','D
 const vari=i=>{press(vb,vb[i]);const [f,,t,w]=VR[i];$('#detail').innerHTML=`<div class="pop"><p>${t}</p><ul>${Object.keys(FN).map(k=>`<li class="${f.includes(k)?'':'no'}">${FN[k]}</li>`).join('')}</ul><small>${w}</small></div>`};
 vb.forEach((b,i)=>{b.style.setProperty('--k',VR[i][1]);b.onclick=()=>vari(i)});vari(0);
 
+/* ---------- Sprache: alles wird deutsch geschrieben und vor dem Zeichnen übersetzt ---------- */
+let lang='de';const seen=new WeakMap(),lb=$$('#lang button');
+const one=n=>{const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#lang'))return;let r=seen.get(n);if(!r||r.v!==n.nodeValue)r={o:n.nodeValue};const v=tr(r.o,lang);r.v=v;seen.set(n,r);if(n.nodeValue!==v)n.nodeValue=v};
+const all=e=>{if(e.nodeType===3)return one(e);const w=document.createTreeWalker(e,4);while(w.nextNode())one(w.currentNode)};
+new MutationObserver(l=>{if(lang!=='de')for(const m of l)m.type==='characterData'?one(m.target):m.addedNodes.forEach(all)}).observe(document.body,{childList:true,characterData:true,subtree:true});
+const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=tr('Tigo für schwierige Dächer',l);press(lb,lb.find(b=>b.dataset.l===l));all(document.body);const w={de:'de.tigoenergy.com',en:'www.tigoenergy.com',it:'it.tigoenergy.com'}[l];$$('.web').forEach(a=>{a.href='https://'+w;a.textContent=w});fit();try{localStorage.setItem('tigo-lang',l)}catch(e){/* in Vorschauen gesperrt */}};
+lb.forEach(b=>b.onclick=()=>{const c=$('#lang'),small=innerWidth<=900&&world!=='start';if(small&&!c.classList.contains('open')){c.classList.add('open');return}c.classList.remove('open');setLang(b.dataset.l)});
+addEventListener('click',e=>{if(!e.target.closest('#lang'))$('#lang').classList.remove('open')});
+
 stages.forEach(s=>s.init());
+try{setLang({en:'en',it:'it'}[localStorage.getItem('tigo-lang')]||'de')}catch(e){setLang('de')}
 addEventListener('resize',()=>{fit();stages.forEach(s=>s.size());onScroll()});document.fonts.ready.then(fit);addEventListener('load',fit);
 const h=location.hash.slice(1);if(h==='haus'||h==='halle')open(h);
 
