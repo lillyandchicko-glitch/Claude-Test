@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tigo für schwierige Dächer</title><style>/*CSS*/</style></head>
 <body data-world="start">
 <header><button class="logo" id="home" aria-label="Tigo, zur Startseite"><!--LOGO--></button>
  <nav id="nav" aria-label="Kapitel"></nav>
- <div class="switch" role="group" aria-label="Bereich"><button data-go="haus">Privathaus</button><button data-go="halle">Industrie</button></div></header>
+ <div class="switch sl" role="group" aria-label="Bereich"><button data-go="haus">Privathaus</button><button data-go="halle">Industrie</button></div></header>
 
 <div id="start" class="world">
  <button class="half" data-go="haus"><img src="img/start-haus.webp" alt=""><span><b>Privathaus</b><em>Ein System vom Dach bis zur Wallbox</em><i>Öffnen</i></span></button>
@@ -13,33 +13,36 @@
 </div>
 
 <main id="haus" class="world" hidden>
-<section data-nav="Start" class="hero"><img class="bg" src="img/offenburg.webp" alt="Wohnhaus in Offenburg mit Gauben und Modulen in mehreren Ausrichtungen"><div class="fit">
+<section data-nav="Start" class="hero" data-bg="foto"><div class="frame"><img class="bg" src="img/offenburg.webp" alt="Wohnhaus in Offenburg mit Gauben und Modulen in mehreren Ausrichtungen"></div><div class="fit">
  <h2>Ihr Dach ist schwierig? Genau dafür ist Tigo da.</h2>
  <p>Gauben, Kamin, Bäume, viele Himmelsrichtungen: Jedes Modul arbeitet für sich. Speicher, Wallbox und Wärmepumpe kommen aus demselben System dazu.</p></div>
  <small class="cap">Echte Anlage in Offenburg: 30 Module mit TS4, sieben Ausrichtungen</small></section>
 
-<section data-nav="TS4" class="stage" data-stage="haus"><div class="photo"><img src="img/roof-haus.webp" alt="Luftbild eines Wohnhauses in Oranienburg mit 28 Modulen"></div></section>
+<section data-nav="TS4" class="pin ts" data-bg="nacht" data-stops="0,.3,.62,1"><div class="stick"><b class="huge" aria-hidden="true">TS4</b><div class="halo"></div><img class="dev" src="img/ts4-gross.webp" alt="Tigo TS4-X-O"><div class="words"></div></div></section>
 
-<section data-nav="Service" class="service"><div class="fit wide">
+<section data-nav="Live" class="stage" data-bg="weiss" data-stage="haus"><div class="photo"><img src="img/roof-haus.webp" alt="Luftbild eines Wohnhauses in Oranienburg mit 28 Modulen"></div></section>
+
+<section data-nav="Service" class="service" data-bg="hell"><div class="fit wide">
  <h2>Erst nachsehen, dann losfahren.</h2>
  <p class="lead">Ihr Installateur prüft jedes Modul aus der Ferne. Oft weiß er vor Ihnen, dass etwas nicht stimmt, und bringt gleich das richtige Teil mit.</p>
  <div class="ways"></div></div></section>
 
-<section data-nav="System" class="house"><img class="bg" src="img/haus-system.webp" alt="Haus mit Solardach, Tigo Wechselrichter und GO Battery an der Außenwand"><div class="fit">
+<section data-nav="System" class="house" data-bg="foto"><div class="frame"><img class="bg" src="img/haus-system.webp" alt="Haus mit Solardach, Tigo Wechselrichter und GO Battery an der Außenwand"></div><div class="fit">
  <h2>Alles aus einer Hand.</h2>
  <p>Optimierer, Wechselrichter, Speicher, Wallbox und die Anbindung der Wärmepumpe. Ein Hersteller, ein System, aufeinander abgestimmt.</p></div>
  <small class="cap">Visualisierung: Tigo</small></section>
 
-<section data-nav="Geräte" class="parts"><div class="fit wide"><div class="bento">
+<section data-nav="Geräte" class="parts" data-bg="weiss"><div class="fit wide"><div class="bento">
  <article class="link"><div><h3>Die Optimierer-Anbindung ist schon drin.</h3><p>Kein Zusatzgerät nötig: In der EI Link Box unter dem Wechselrichter ist sie eingebaut, der Funkempfänger fürs Dach liegt bei.</p></div><div class="duo"><img src="img/inverter.webp" alt="Tigo EI Wechselrichter"><img src="img/link.webp" alt="Tigo EI Link Box"></div><small>EI Wechselrichter, 3 bis 15 kW, mit EI Link</small></article>
- <article class="bat"><h3>GO Battery</h3><div class="tower" id="tower"></div><div class="num"><b id="kwh"></b> kWh<small id="kwn"></small></div><label for="batr">Module <output id="batOut"></output></label><input id="batr" type="range" min="2" max="9" value="4"><small>Mit zweiter Säule bis 47,9 kWh. Auf Wunsch mit Notstrom.</small></article>
  <article class="ev"><img src="img/wallbox.webp" alt="Tigo GO EV Charger an einem Elektroauto in Deutschland"><div><h3>Wallbox</h3><p>Der GO EV Charger lädt mit Sonne, mit Netzstrom oder beidem. Zeiten stellen Sie in der App ein.</p></div></article>
  <article class="hp"><img src="img/junction.webp" alt="Tigo GO Junction"><div><h3>Wärmepumpe</h3><p>Die GO Junction bindet Wärmepumpen mit potenzialfreiem Kontakt ein. Ist Sonne da, heizt Ihr Dach mit.</p></div></article>
 </div></div></section>
 
-<section data-nav="App" class="app"><div class="fit wide"><div><h2>Eine App für alles.</h2><p>Kein Springen zwischen fünf Programmen. In der Tigo EI App sehen und steuern Sie das ganze Haus.</p><div class="apps" id="apps"></div></div><img src="img/phone.webp" alt="Tigo EI App mit Modulansicht"></div></section>
+<section data-nav="Batterie" class="pin battery" data-bg="hell" data-stops="0,.5,1"><div class="stick"><div class="bl"><h2>GO Battery</h2><div class="num"><b id="kwh"></b> kWh</div><p id="kwn"></p></div><div class="towers"><div class="tower"></div><div class="tower"></div></div><div class="br"><label for="batr">Module <output id="batOut"></output></label><input id="batr" type="range" min="2" max="13" value="2"><small>Mit zweiter Säule bis 47,9 kWh. Auf Wunsch mit Notstrom.</small></div></div></section>
 
-<section data-nav="Beispiele" class="refs"><div class="fit wide"><h2>So viel Strom holten die Optimierer zurück.</h2><div class="three">
+<section data-nav="App" class="app" data-bg="gruen"><div class="fit wide"><div><h2>Eine App für alles.</h2><p>Kein Springen zwischen fünf Programmen. In der Tigo EI App sehen und steuern Sie das ganze Haus.</p><div class="apps" id="apps"></div></div><img src="img/phone.webp" alt="Tigo EI App mit Modulansicht"></div></section>
+
+<section data-nav="Beispiele" class="refs" data-bg="weiss"><div class="fit wide"><h2>So viel Strom holten die Optimierer zurück.</h2><div class="three">
  <article><img src="img/roof-haus.webp" alt=""><b data-n="18">18 %</b><h3>Oranienburg</h3><p>28 Module auf drei Dachseiten, dazu Bäume und Gauben.</p></article>
  <article><img src="img/offenburg.webp" alt=""><b data-n="37">37 %</b><h3>Offenburg</h3><p>30 Module in sieben Ausrichtungen auf Haus und Carport.</p></article>
  <article><img src="img/dornburg.webp" alt=""><b data-n="11">11 %</b><h3>Dornburg</h3><p>Flachdach in drei Höhen, mit Tigo Wechselrichter, Speicher und Wallbox.</p></article></div>
@@ -48,33 +51,29 @@
 </main>
 
 <main id="halle" class="world" hidden>
-<section data-nav="Start" class="hero"><img class="bg" src="img/halle.webp" alt="Großes Hallendach mit Solarmodulen"><div class="fit">
+<section data-nav="Start" class="hero" data-bg="foto"><div class="frame"><img class="bg" src="img/halle.webp" alt="Großes Hallendach mit Solarmodulen"></div><div class="fit">
  <h2>Hunderte Module. Und Sie kennen jedes einzelne.</h2>
  <p>Tigo TS4 macht große Anlagen ertragreicher, sicherer und aus der Ferne prüfbar. Mit Ihrem Wunsch-Wechselrichter.</p></div>
  <small class="cap">Echte Tigo-Anlage: 522 kW auf drei Hallendächern</small></section>
 
-<section data-nav="TS4" class="stage" data-stage="halle"><div class="photo"><img src="img/roof-halle.webp" alt="Luftbild eines Hallendachs mit zwei großen Modulfeldern"></div></section>
+<section data-nav="TS4" class="pin ts" data-bg="nacht" data-stops="0,.3,.62,1"><div class="stick"><b class="huge" aria-hidden="true">TS4</b><div class="halo"></div><img class="dev" src="img/ts4-gross.webp" alt="Tigo TS4-X-O"><div class="words"></div></div></section>
 
-<section data-nav="Service" class="service big"><img class="bg" src="img/dach-team.webp" alt="Techniker auf einem großen Hallendach"><div class="fit wide">
+<section data-nav="Live" class="stage" data-bg="weiss" data-stage="halle"><div class="photo"><img src="img/roof-halle.webp" alt="Luftbild eines Hallendachs mit zwei großen Modulfeldern"></div></section>
+
+<section data-nav="Service" class="service big" data-bg="nacht"><div class="fit wide">
  <h2>Nicht mehr aufs Dach, um den Fehler zu suchen.</h2>
  <p class="lead">Auf großen Dächern kostet die Suche oft mehr Zeit als die Reparatur. Mit Modulüberwachung steht der Platz fest, bevor jemand losfährt.</p>
  <div class="split"><div class="ways"></div>
  <form class="calc" onsubmit="return false"><h3>Was sparen Sie an Anfahrten?</h3><div id="sl"></div><div class="num"><b id="eur"></b><small>im Jahr, <span id="trips"></span></small></div><small>Rechenbeispiel mit Ihren eigenen Annahmen, keine Zusage.</small></form></div></div></section>
 
-<section data-nav="Varianten" class="vars"><div class="fit wide"><h2>Welcher TS4 passt zur Anlage?</h2>
- <div class="need" id="need" role="group" aria-label="Gewünschte Funktionen"></div>
- <div class="four" id="vars">
- <article data-f="oma"><img src="img/ts4-o.webp" alt="TS4-A-O"><h3>TS4-O</h3><p>Der Alleskönner für Schatten, verschiedene Ausrichtungen und ungleiche Strings.</p><ul></ul><small>TS4-A-O bis 725 W, TS4-X-O bis 800 W</small></article>
- <article data-f="ma"><img src="img/ts4-s.webp" alt="TS4-A-S"><h3>TS4-S</h3><p>Für freie Dächer ohne Schatten, wenn Überblick und Sicherheit zählen.</p><ul></ul><small>TS4-A-S bis 725 W, TS4-X-S bis 800 W</small></article>
- <article data-f="a"><img src="img/ts4-f.webp" alt="TS4-A-F"><h3>TS4-F</h3><p>Die schlanke Lösung, wenn es nur um die Abschaltung geht.</p><ul></ul><small>TS4-A-F bis 725 W, TS4-X-F bis 800 W</small></article>
- <article data-f="a"><img src="img/ts4-2f.webp" alt="TS4-A-2F"><h3>TS4-2F</h3><p>Ein Gerät für zwei Module. Weniger Stecker, schneller montiert.</p><ul></ul><small>TS4-A-2F, zweimal bis 700 W</small></article></div></div></section>
+<section data-nav="Varianten" class="vars" data-bg="weiss"><div class="fit wide"><h2>Welcher TS4 passt zur Anlage?</h2><div class="row" id="vars" role="group" aria-label="TS4-Varianten"><button><img src="img/ts4-o.webp" alt=""><b>TS4-O</b></button><button><img src="img/ts4-s.webp" alt=""><b>TS4-S</b></button><button><img src="img/ts4-f.webp" alt=""><b>TS4-F</b></button><button><img src="img/ts4-2f.webp" alt=""><b>TS4-2F</b></button></div><div class="detail" id="detail" aria-live="polite"></div></div></section>
 
-<section data-nav="Anbindung" class="chain"><div class="fit wide"><h2>Passt zu dem, was schon da ist.</h2><p class="lead">TS4 arbeitet mit Tausenden Wechselrichtern von über 50 Marken, im Neubau und beim Nachrüsten.</p>
+<section data-nav="Anbindung" class="chain" data-bg="hell"><div class="fit wide"><h2>Passt zu dem, was schon da ist.</h2><p class="lead">TS4 arbeitet mit Tausenden Wechselrichtern von über 50 Marken, im Neubau und beim Nachrüsten.</p>
  <ol><li><img src="img/ts4-x-o.webp" alt=""><b>TS4</b>sitzt hinter jedem Modul</li><li><img src="img/tap.svg" alt=""><b>Access Point</b>sammelt die Daten per Funk</li><li><img src="img/cca.svg" alt=""><b>Cloud Connect</b>bringt sie ins Netz</li><li><img src="img/tablet.webp" alt="Tigo EI Portal mit allen Modulen der Anlage Nagold"><b>Tigo EI</b>zeigt jedes Modul, jede Anlage, jeden Alarm</li></ol></div></section>
 
-<section data-nav="Beispiel" class="case"><img class="bg" src="img/nagold.webp" alt="Solar-Carports eines Autohauses in Nagold"><div class="fit">
+<section data-nav="Beispiel" class="case" data-bg="foto"><div class="frame"><img class="bg" src="img/nagold.webp" alt="Solar-Carports eines Autohauses in Nagold"></div><div class="fit">
  <h2>Autohaus in Nagold: Schatten von Bäumen und Abspannseilen.</h2>
- <dl><div><dt data-n="324">324</dt><dd>Module mit TS4-A-O</dd></div><div><dt>120 kWp</dt><dd>auf zwei Carports</dd></div><div><dt data-n="15">15 %</dt><dd>zurückgeholter Strom im Schnitt</dd></div><div><dt data-n="30">30 %</dt><dd>in der Spitze, im Februar</dd></div></dl>
+ <dl><div><dt data-n="324">324</dt><dd>Module mit TS4&#8209;A&#8209;O</dd></div><div><dt>120 kWp</dt><dd>auf zwei Carports</dd></div><div><dt data-n="15">15 %</dt><dd>zurückgeholter Strom im Schnitt</dd></div><div><dt data-n="30">30 %</dt><dd>in der Spitze, im Februar</dd></div></dl>
  <p>Der Strom versorgt 40 Ladepunkte und den Betrieb.</p>
  <small>Quelle: Tigo-Projektbericht, „Reclaimed Energy“ zwei Jahre nach Inbetriebnahme. Ihr Wert hängt von Dach und Schatten ab.</small>
  <button class="btn" data-go="haus">Zum Privathaus</button></div></section>
