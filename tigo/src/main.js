@@ -1,13 +1,13 @@
 import HEAD from './img/bat-head.webp';import MOD from './img/bat-mod.webp';import BASE from './img/bat-base.webp';
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
 const de=(n,d=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
-import {tr} from './lang.js';
+import {tr} from './lang.js';import {NACHBAR,FAELLE,T as NT,pfad,flaeche} from './nachruesten.js';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.add('js');
 const press=(btns,on)=>{btns.forEach(b=>b.setAttribute('aria-pressed',b===on));const p=btns[0]&&btns[0].parentElement;if(p&&p.classList.contains('sl')){p.style.setProperty('--n',btns.length);p.style.setProperty('--i',Math.max(0,btns.indexOf(on)))}};
 
 /* ---------- Welten und Navigation ---------- */
 let world='start',secs=[];
-const fit=()=>{if(world==='start')return;if(world==='haus')batSize();$$('#'+world+' .fit').forEach(e=>{e.style.zoom=1;e.style.width='';if(innerWidth>900){const pad=e.closest('.stage')?110:innerHeight<=760?136:184;let z=Math.min(1,(innerHeight-pad)/e.scrollHeight);e.style.zoom=z;if(z<1&&!e.closest('.hero,.house,.case')){e.style.width=100/z+'%';e.style.maxWidth='none';const r=e.scrollHeight;z=Math.min(1,(innerHeight-pad)/r);e.style.zoom=z;e.style.width=100/z+'%'}}})};
+const fit=()=>{if(world==='start')return;if(world==='haus')batSize();$$('#'+world+' .fit').forEach(e=>{e.style.zoom=1;e.style.width='';if(innerWidth>900){const pad=e.closest('.stage')?110:e.closest('.retro')?innerHeight*.13+84:innerHeight<=760?136:184;let z=Math.min(1,(innerHeight-pad)/e.scrollHeight);e.style.zoom=z;if(z<1&&!e.closest('.hero,.house,.case')){e.style.width=100/z+'%';e.style.maxWidth='none';const r=e.scrollHeight;z=Math.min(1,(innerHeight-pad)/r);e.style.zoom=z;e.style.width=100/z+'%'}}})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('in')){e.target.classList.add('in');count(e.target)}}),{threshold:0,rootMargin:'0px 0px -22% 0px'});
 const cur=()=>{let b=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)b=i});return b};
 const go=i=>{const s=secs[Math.max(0,Math.min(secs.length-1,i))];if(s)scrollTo({top:s.offsetTop,behavior:still?'auto':'smooth'})};
@@ -85,6 +85,15 @@ $('#halle .ways').innerHTML=way('Ohne Modulüberwachung','',[['Anfahrt','Nur zum
 const SL=[['Anlagen','',1,100,1,20],['Anfahrten je Anlage und Jahr','',1,12,1,3],['Kosten je Anfahrt',' €',50,800,10,250],['Davon aus der Ferne lösbar',' %',10,90,5,40]];
 $('#sl').innerHTML=SL.map(([t,u,a,b,s,v],i)=>`<label for="s${i}">${t}<output></output></label><input id="s${i}" type="range" min="${a}" max="${b}" step="${s}" value="${v}">`).join('');
 const calc=()=>{const v=SL.map((s,i)=>{const x=+$('#s'+i).value;$$('#sl output')[i].textContent=de(x)+s[1];return x}),n=v[0]*v[1]*v[3]/100;$('#eur').textContent=de(n*v[2])+' €';$('#trips').textContent=de(n)+' Anfahrten weniger'};$('#sl').oninput=calc;calc();
+
+/* ---------- Nachrüsten ---------- */
+for(const w of ['haus','halle']){const s=$('#'+w+' .retro'),[a,b,c]=NT[w];$('.fit',s).innerHTML=`<h2>${a}</h2><p>${b}</p>`+(w==='haus'?`<dl><dt class="gw">${NT.wert[0]}</dt>${NT.wert[1].map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl><small>${NT.wert[2]}</small>`:`<p class="bsp">${NT.kaffee[0]}</p><small>${NT.kaffee[1]}</small>`);$('.cap',s).textContent=c;
+ const e=$('#'+w+' .check'),[W,H]=[600,330];$('.fit',e).innerHTML=`<div class="ct"><h2>${NT.titel}</h2><p class="lead">${NT.lead}</p></div><div class="cases">${FAELLE.map(f=>`<button style="--k:${f.c}"><b>${f.t}</b><span><i>${f.d}<em>${f.n}</em></i></span></button>`).join('')}</div>
+ <figure><div class="leg"><span>Nachbarmodule</span><span>Dieses Modul</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="ar"/><path class="nb" d="${pfad(NACHBAR,W,H)}"/><path class="me"/><path class="dot"/></svg><div class="ax"><span>Leistung</span><span>Zeit</span></div></figure>
+ <div class="keep">${[NT.bleibt,NT.dazu].map(([t,d])=>`<p><b>${t}</b>${d}</p>`).join('')}<small>${NT.hinweis}</small></div>`;
+ const bs=$$('.cases button',e),fig=$('figure',e);let now=NACHBAR.slice(),id=0;const draw=v=>{now=v;$('.me',fig).setAttribute('d',pfad(v,W,H));$('.ar',fig).setAttribute('d',flaeche(v,W,H));$('.dot',fig).setAttribute('d',`M${W} ${(1-v.at(-1))*H}h.01`)};
+ const pick=i=>{press(bs,bs[i]);fig.style.setProperty('--k',FAELLE[i].c);const from=now,to=FAELLE[i].v,t0=performance.now(),me=++id;if(still)return draw(to);const f=t=>{if(me!==id)return;const k=io3(cl((t-t0)/900));draw(from.map((a,j)=>a+(to[j]-a)*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ bs.forEach((b,i)=>b.onclick=()=>pick(i));draw(now);press(bs,bs[0]);fig.style.setProperty('--k',FAELLE[0].c);new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();if(!id)pick(0)}},{threshold:.5}).observe(fig)}
 
 /* ---------- Batterie, Werte aus dem Datenblatt ---------- */
 const KWH=[,,7.3,11,14.7,18.4,22.1,25.8,29.4,33.1,36.8,40.5,44.2,47.9],KW=[,,3.5,5.3,7.1,8.9,10.7,12.5,14.3,16.1,17.9,19.7,21.5,23.3],TW=$$('.tower'),br=$('#batr');

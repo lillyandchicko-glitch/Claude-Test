@@ -1,5 +1,5 @@
 // Baut die PowerPoint-Präsentation je Sprache. Aufruf: node tools/deck.mjs de|en|it
-import {createRequire} from 'node:module';import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {ROWS,tr} from '../src/lang.js';
+import {createRequire} from 'node:module';import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {ROWS,tr} from '../src/lang.js';import {NACHBAR,FAELLE,T as NT} from '../src/nachruesten.js';
 const rq=createRequire(import.meta.url),P=rq('pptxgenjs'),sharp=rq('sharp'),SK=process.env.PPTX_SKILL,{applyTheme}=rq(SK+'/scripts/apply_theme.js');
 const L=process.argv[2]||'de',known=new Set(ROWS.map(r=>r[0]));
 const T=s=>{const v=tr(s,L);if(L!=='de'&&v===s&&!known.has(s)&&!/^[\d.,]+( €)?$/.test(s))throw Error('fehlt: '+s);return v},H=s=>{const v=T(s);return /[.?!] ./.test(v)?v:v.replace(/\.$/,'').replace('wo er ist','wo\u00a0er\u00a0ist')};
@@ -33,7 +33,7 @@ const X=(s,t,x,y,w,h,z,o={})=>s.addText(t,{isTextBox:true,margin:0,x,y,w,h,fontS
 S('TS4');
 {const s=p.addSlide({masterName:'Titel',sectionTitle:sec});I(s,'start1.jpg',0,0,6.64,7.5,'Wohnhaus');I(s,'start2.jpg',6.69,0,6.643,7.5,'Halle');I(s,`logow-${L}.png`,.6,.4,.42*LR,.42,'Tigo');
  s.addText(T('Erste Wahl')+'\n'+T('für schwierige')+'\n'+H('Dächer.'),{placeholder:'title'});
- X(s,T('Privathaus'),.6,5.5,5.7,.6,32,{bold:true,color:W});X(s,T('Industrie'),7.1,5.5,5.7,.6,32,{bold:true,color:W});s.addText(T('Ein System vom Dach bis zur Wallbox'),{placeholder:'body'});X(s,T('Jedes Modul im Blick, auf jeder Hallengröße'),7.1,6.15,5.6,.75,18,{color:W})}
+ X(s,T('Privathaus'),.6,5.5,5.7,.6,32,{bold:true,color:W});X(s,T('Industrie'),7.1,5.5,5.7,.6,32,{bold:true,color:W});s.addText(T('Neu gebaut oder nachgerüstet, vom Dach bis zur Wallbox'),{placeholder:'body'});X(s,T('Jedes Modul im Blick, bei neuen und älteren Anlagen'),7.1,6.15,5.6,.75,18,{color:W})}
 const dev=(s,h,x,y,rot)=>I(s,'ts4-gross.png',x-h*1037/1283/2,y-h/2,h*1037/1283,h,'!!TS4 Gerät',{rotate:rot});
 const ts=(t,b,hal,o)=>{const s=A('Szene',t,b);X(s,'TS4',o.tx,.5,12.5,5.2,380,{objectName:'!!Schrift TS4',bold:true,align:'center',valign:'middle',color:C.accent2,transparency:55,charSpacing:-14});if(hal)I(s,`halo-${hal}.png`,3.17,-.45,7,7,'!!Licht');dev(s,o.h,o.x,o.y,o.r);return s};
 {const s=p.addSlide({masterName:'TS4 gross',sectionTitle:sec});X(s,'TS4',.4,.5,12.5,5.2,380,{objectName:'!!Schrift TS4',bold:true,align:'center',valign:'middle',color:C.accent2,transparency:55,charSpacing:-14});dev(s,11,6.67,4.1,346);s.addText('Tigo TS4',{placeholder:'title'})}
@@ -49,6 +49,20 @@ const buehne=w=>{const o='Ein verschattetes Modul bremst im Strang auch die ande
  const z=dach(w,'off',H('Im Brandfall vom Netz, Modul für Modul.'),T('Bei Auslösung trennt jeder TS4 sein Modul. Die langen Leitungen übers Dach und durchs Haus stehen nicht mehr unter voller Spannung.'));
  X(z,[{text:T('Leitungen zum Wechselrichter'),options:{fontSize:15,breakLine:true}},{text:T('abgeschaltet'),options:{bold:true,fontSize:24,color:C.accent1}}],8.75,4.65,4.05,.8,15);X(z,T('In Deutschland heute nicht allgemein vorgeschrieben, in den USA auf Gebäuden schon Pflicht. Wer jetzt damit baut, ist vorbereitet. Am Modul selbst liegt bei Licht weiter Spannung an.'),8.75,5.85,4.05,1.25,12)};
 const wege=(s,y,t,l,good,dark,w=12.1)=>{const c=dark?W:K,g=w/l.length;X(s,T(t),.6,y,w,.35,18,{bold:true,color:c});s.addShape('rect',{x:.6,y:y+.67,w:w-.3,h:.05,fill:{color:good?C.accent1:C.accent6},line:{type:'none'},objectName:'Linie '+t});l.forEach(([a,b,x],i)=>{const q=.6+i*g;s.addShape('ellipse',{x:q,y:y+.55,w:.29,h:.29,fill:{color:good?C.accent1:x?C.accent3:C.accent6},line:{type:'none'},objectName:'Punkt '+a});X(s,[{text:T(a),options:{bold:true,fontSize:17,breakLine:true}},{text:T(b),options:{fontSize:14}}],q,y+1.0,g-.15,.85,14,{color:c})})};
+
+S(T('Nachrüsten'));
+foto('Foto','rueckholz.jpg',H(NT.haus[0]),T(NT.haus[1]),NT.haus[2]);
+// Verläufe als bearbeitbare Linien, gleiche Punktzahl, damit sie ineinander morphen
+const LX=5.9,LY=3.1,LW=6.5,LH=2.85,kurve=(s,pts,name,line,fill)=>{const ys=pts.map(q=>q[1]),a=Math.min(...ys),b=Math.max(...ys),h=Math.max(.01,b-a);s.addShape('custGeom',{x:LX,y:a,w:LW,h,objectName:name,points:[...pts.map(([x,y],i)=>({x:x-LX,y:y-a,...(i?{}:{moveTo:true})})),...(fill?[{close:true}]:[])],fill:fill||{type:'none'},line:line||{type:'none'}})},pt=v=>v.map((y,i)=>[LX+i/(v.length-1)*LW,LY+(1-y)*LH]);
+FAELLE.forEach((f,i)=>{const s=A('Dunkel',H(NT.titel),T(NT.lead)),c=f.c.slice(1).toUpperCase();
+ s.addShape('roundRect',{x:5.5,y:2.95,w:7.23,h:3.85,rectRadius:.25,fill:{color:C.accent2,transparency:55},line:{type:'none'},objectName:'!!Karte'});
+ const me=pt(f.v),nb=pt(NACHBAR);kurve(s,[...nb,...me.slice().reverse()],'!!Fläche',null,{color:c,transparency:80});kurve(s,nb,'!!Nachbarn',{color:C.accent5,width:3});kurve(s,me,'!!Verlauf',{color:c,width:4.5});
+ const e=me.at(-1);s.addShape('ellipse',{x:e[0]-.12,y:e[1]-.12,w:.24,h:.24,fill:{color:c},line:{type:'none'},objectName:'!!Endpunkt'});
+ X(s,[{text:T('Nachbarmodule'),options:{color:C.accent5,bold:true}},{text:'     '},{text:T('Dieses Modul'),options:{color:c,bold:true}}],5.9,6.35,5,.3,14,{color:W});X(s,T('Zeit'),11.4,6.35,1,.3,14,{color:W,align:'right'});
+ FAELLE.forEach((g,j)=>{const on=i===j,y=3.05+j*.62+(j>i?1.7:0);s.addShape('ellipse',{x:.6,y:y+.1,w:.2,h:.2,fill:{color:g.c.slice(1).toUpperCase()},line:{type:'none'},objectName:'!!Punkt '+j});X(s,T(g.t),1,y,4.2,.42,on?24:18,{bold:true,color:W,transparency:on?0:35,objectName:'!!Fall '+j});if(on)X(s,[{text:T(g.d),options:{breakLine:true}},{text:T(g.n),options:{bold:true,color:c}}],1,y+.48,4.2,1.6,15,{color:W})});
+ X(s,T(NT.hinweis),.6,6.95,12.1,.4,10,{color:W})});
+{const s=p.addSlide({masterName:'Dach',sectionTitle:sec});I(s,'rueck2.jpg',0,0,8.25,7.5,'Dach in Rückholz');I(s,`logo-${L}.png`,8.75,.4,.42*LR,.42,'Tigo Logo');s.addText(H(NT.wert[0]),{placeholder:'title'});s.addText(T(NT.haus[2]),{placeholder:'body'});NT.wert[1].forEach(([n,t],i)=>{X(s,T(n),8.75,3.7+i*1.4,4,.85,54,{bold:true,color:C.accent1,charSpacing:-2});X(s,T(t),8.75,4.58+i*1.4,4.05,.35,15)});X(s,T(NT.wert[2]),8.75,6.55,4.05,.65,11)}
+{const s=A('Gruen',H(NT.halle[0]),null);s.addText(T(NT.halle[1]),{placeholder:'body'});I(s,'hinten.jpg',8.1,0,5.233,7.5,'TS4 an der Rückseite eines Solarmoduls');[NT.bleibt,NT.dazu].forEach(([a,b],i)=>X(s,[{text:T(a),options:{bold:true,fontSize:20,color:C.accent5,breakLine:true}},{text:T(b),options:{fontSize:15}}],.6+i*3.6,4.75,3.3,1.3,15,{color:W}));X(s,T(NT.kaffee[0]),.6,6.3,6.9,.55,13,{color:W});X(s,T(NT.kaffee[1]),.6,6.9,6.9,.3,10,{color:W})}
 
 S(T('Privathaus'));
 foto('Foto','offenburg.jpg',H('Ihr Dach ist schwierig? Genau dafür ist Tigo da.'),T('Gauben, Kamin, Bäume, viele Himmelsrichtungen: Jedes Modul arbeitet für sich. Speicher, Wallbox und Wärmepumpe kommen aus demselben System dazu.'),'Echte Anlage in Offenburg: 30 Module mit TS4, sieben Ausrichtungen');

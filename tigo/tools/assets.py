@@ -9,6 +9,7 @@ def shade(f,o,w,h,fn,c=(.5,.5)):
 low=lambda x,y:.9*max(0,1-math.hypot(x*.95,(1-y)*1.0)/.95)**.55 if math.hypot(x*.95,1-y)<.95 else 0
 up=lambda x,y:.88*max(0,1-math.hypot(x,y*1.1)/.85)**.55 if math.hypot(x,y*1.1)<.85 else 0
 shade(I+'offenburg.webp','offenburg.jpg',1920,994,low);shade(I+'halle.webp','halle.jpg',1920,994,low);shade(I+'haus-system.webp','system.jpg',1920,994,up)
+shade(I+'rueckholz.webp','rueckholz.jpg',1920,994,lambda x,y:max(0,y-.3)*1.5*(1-x*.75)+.12,(.5,.35));crop(I+'rueckholz.webp',1188,1080,'rueck2.jpg',(.75,.4));crop(I+'ts4-hinten.webp',754,1080,'hinten.jpg',(.25,.3))
 shade(I+'nagold.webp','nagold.jpg',1920,1080,lambda x,y:1.05-x*1.15)
 shade(I+'start-haus.webp','start1.jpg',960,1080,lambda x,y:.5+abs(y-.5)*.75-.18);shade(I+'start-halle.webp','start2.jpg',960,1080,lambda x,y:.5+abs(y-.5)*.75-.28)
 import glob,os
