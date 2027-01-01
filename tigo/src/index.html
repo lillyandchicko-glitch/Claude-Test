@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tigo für schwierige Dächer</title><style>/*CSS*/</style></head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas><div id="scrim"></div>
+<header><a class="logo" href="#start" aria-label="Tigo"><!--LOGO--></a><nav id="nav" aria-label="Kapitel"></nav></header>
+<main>
+<section id="start" data-nav="Start"><div class="copy">
+  <h1><span><i>Erste Wahl</i></span> <span><i>für schwierige</i></span> <span><i>Dächer.</i></span></h1>
+  <p class="lead">Gaube, Kamin, Baum, drei Himmelsrichtungen: Mit Tigo arbeitet jedes Modul für sich. Wechselrichter, Batterie und App arbeiten zusammen.</p>
+  <a class="btn" href="#schatten">Dach ansehen</a>
+</div></section>
+
+<section id="schatten" data-nav="Schatten"><div class="copy">
+  <h2>Ein Schatten bremst nicht mehr das ganze Dach.</h2>
+  <p>Im String fließt durch alle Module derselbe Strom. Schwache Module begrenzen deshalb die starken oder fallen ganz aus. Der TS4 gleicht das direkt am Modul aus.</p>
+  <div class="panel">
+    <div class="seg" role="group" aria-label="Vergleich"><button id="off" aria-pressed="false">Ohne TS4</button><button id="on" aria-pressed="true">Mit TS4</button></div>
+    <div class="kw"><b id="kw">0,0</b><span>kW in diesem Moment<br><em id="diff"></em></span></div>
+    <label for="hour">Uhrzeit <output id="hourOut">9:30 Uhr</output></label>
+    <input id="hour" type="range" min="7.5" max="18" step="0.1" value="9.5">
+    <small>Vereinfachtes Modell: 17 Module mit je 440 W in einem String, klarer Apriltag. Keine Ertragsprognose.</small>
+  </div>
+</div></section>
+
+<section id="ts4" data-nav="TS4"><div class="copy">
+  <h2>TS4: klein wie eine Handfläche, sitzt hinter jedem Modul.</h2>
+  <dl class="feat">
+    <div><dt>Optimieren</dt><dd>Jedes Modul arbeitet an seinem eigenen besten Punkt, auch bei Schatten, Schmutz oder anderer Ausrichtung.</dd></div>
+    <div><dt>Überwachen</dt><dd>Sie sehen die Leistung jedes einzelnen Moduls. Ein Fehler hat damit sofort eine Adresse.</dd></div>
+    <div><dt>Abschalten</dt><dd>Die Schnellabschaltung wirkt auf Modulebene, also direkt dort, wo der Strom entsteht.</dd></div>
+  </dl>
+  <ul class="nums"><li><b>bis 800 W</b>je Modul (TS4-X), 725 W beim TS4-A</li><li><b>IP68</b>staub- und wasserdicht</li><li><b>25 Jahre</b>Garantie</li></ul>
+</div></section>
+
+<section id="system" data-nav="System"><div class="copy">
+  <h2>Vom Dach bis zur Steckdose ein System.</h2>
+  <p>Der EI Wechselrichter holt den Strom vom Dach. Was Sie gerade nicht brauchen, geht in die neue GO Battery. Abends steht es bereit, auf Wunsch auch als Notstrom.</p>
+  <div class="panel">
+    <div class="kw"><b id="kwh">14,7</b><span>kWh Speicher<br><em id="mods"></em></span></div>
+    <label for="bat">Batteriemodule <output id="batOut">4</output></label>
+    <input id="bat" type="range" min="2" max="13" step="1" value="4">
+    <small>Mit einphasigem Wechselrichter 2 bis 8 Module, mit dreiphasigem 3 bis 13. Ab dem zehnten Modul kommt eine zweite Säule dazu.</small>
+  </div>
+</div></section>
+
+<section id="app" data-nav="App"><div class="copy">
+  <h2>Und alles in einer App.</h2>
+  <p>Jedes Modul, der Speicher und der Verbrauch im Haus auf einem Bildschirm. Tippen Sie ein Modul an, es leuchtet auf dem Dach auf.</p>
+</div>
+<figure><div class="phone"><div class="screen">
+  <div class="bar"><span class="mini"><!--LOGO--></span><span>Mein Zuhause</span></div>
+  <div class="day"><b id="day">0</b> kWh<small>heute vom Dach</small></div>
+  <div id="map" class="map"></div>
+  <p id="pick" class="pick">Modul antippen</p>
+  <div class="bt"><span>GO Battery</span><b>84 %</b><i><u></u></i><small>versorgt gerade das Haus</small></div>
+</div></div><figcaption>Vereinfachte Beispielansicht</figcaption></figure></section>
+
+<section id="dach" data-nav="Ihr Dach"><div class="copy">
+  <h2>Was macht Ihr Dach schwierig?</h2>
+  <div class="chips" id="chips"></div>
+  <div class="answer" aria-live="polite"><h3 id="aT"></h3><p id="aP"></p></div>
+</div></section>
+
+<section id="fazit" data-nav="Überblick"><div class="wrap">
+  <h2>Vier Bausteine aus einer Hand.</h2>
+  <div class="four">
+    <article><img src="img/ts4-x-o.webp" alt="Tigo TS4-X-O"><h3>TS4</h3><p>Optimiert, überwacht und schaltet jedes Modul einzeln ab.</p><b>bis 800 W je Modul</b><span>25 Jahre Garantie</span></article>
+    <article><img src="img/inverter.webp" alt="Tigo EI Wechselrichter"><h3>EI Wechselrichter</h3><p>Hybridgerät für Dach und Speicher, einphasig oder dreiphasig.</p><b>3 bis 15 kW</b><span>152 Monate Garantie</span></article>
+    <article><img src="img/battery.webp" alt="Tigo GO Battery"><h3>GO Battery</h3><p>Stapelbarer LFP-Speicher für innen und außen, Schutzart IP65.</p><b>7,3 bis 47,9 kWh</b><span>10 Jahre Garantie</span></article>
+    <article><img src="img/app.webp" alt="Tigo EI auf Laptop und Smartphone"><h3>Tigo EI App</h3><p>Zeigt das ganze System bis zum einzelnen Modul.</p><b>Handy und Laptop</b><span>live und im Verlauf</span></article>
+  </div>
+  <p class="fine">Angaben nach Datenblättern und Website von Tigo, Stand Januar 2027. Es gelten die jeweils aktuellen Datenblätter und Garantiebedingungen.</p>
+</div></section>
+</main>
+<script>/*JS*/</script></body></html>
