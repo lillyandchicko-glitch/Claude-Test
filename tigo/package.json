@@ -1,1 +1,1 @@
-{"name":"tigo-onepager","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"@fontsource-variable/figtree":"5.1.1","esbuild":"0.24.0"}}
+{"name":"tigo-onepager","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"@fontsource-variable/figtree":"5.1.1","esbuild":"0.24.0","pptxgenjs":"^4.0.1","sharp":"^0.35.6"}}

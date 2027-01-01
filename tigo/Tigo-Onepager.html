@@ -33,9 +33,9 @@ h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 main{position:relative}section{min-height:var(--vh);position:relative;display:flex;align-items:center;padding:110px 5vw 70px}
 .fit{position:relative;z-index:2;width:min(600px,100%)}.fit.wide{width:100%;max-width:1480px;margin:auto}
 .frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path}.bg{position:absolute;inset:-9% 0;width:100%;height:118%;max-width:none;object-fit:cover;will-change:transform}
-.cap{position:absolute;z-index:2;right:3vw;bottom:22px;color:#fff;opacity:1;text-shadow:0 1px 3px #000c,0 0 14px #000}
+.cap{position:absolute;z-index:2;right:3vw;bottom:0;left:5vw;right:5vw;height:var(--cap);display:flex;align-items:center;color:#fff;opacity:.8}:is(.hero,.house){--cap:54px}:is(.hero,.house) .frame{bottom:var(--cap)}
 .js .fit>*,.js .detail>*{transition:opacity 1s var(--e),transform 1.2s var(--e)}.js section:not(.in) .fit>*{opacity:0;transform:translateY(34px)}.js .in .fit>:nth-child(2){transition-delay:.12s}.js .in .fit>:nth-child(3){transition-delay:.22s}
-.hero,.house{align-items:flex-end;padding-bottom:10vh;color:#fff}.hero .fit,.house .fit{width:min(860px,100%)}.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,#04120de0,#04120d70 42%,transparent 70%)}.hero p,.house p{font-size:clamp(19px,1.7vw,25px);max-width:28em;margin:0}.hero h2{font-size:clamp(40px,6vw,98px)}
+.hero,.house{align-items:flex-end;padding-bottom:calc(var(--cap) + 7vh);color:#fff}.hero .fit,.house .fit{width:min(860px,100%)}.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(75deg,#04120de0,#04120d70 42%,transparent 70%)}.hero p,.house p{font-size:clamp(19px,1.7vw,25px);max-width:28em;margin:0}.hero h2{font-size:clamp(40px,6vw,98px)}
 .house{align-items:flex-start;padding-top:17vh}.house .frame::after{background:linear-gradient(125deg,#04120de0,#04120d66 38%,transparent 60%)}
 /* Szenen, die am Scrollen hängen */
 .pin{display:block;padding:0;height:380vh}.battery{height:360vh}.stick{position:sticky;top:0;height:var(--vh);overflow:hidden;display:grid;place-items:center}
@@ -84,7 +84,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--brand);curs
 @media(min-width:901px) and (max-height:760px){section:not(.pin,.stage,.hero,.house){padding-top:88px;padding-bottom:44px}.detail{min-height:130px}.bento{height:calc(var(--vh) - 138px)}.ways{gap:30px;margin-top:34px}.calc{padding:22px 26px}.calc input{height:28px}.three img{height:26vh}.chain ol{margin-top:26px}}
 @media(max-width:900px){body{font-size:18px}section{padding:110px 6vw 70px}
 #start{flex-direction:column}#start h1{top:96px;left:6vw;font-size:13.5vw}.half span{left:6vw;bottom:22px}.half b{font-size:30px}.half em{margin:4px 0 12px}.half i{padding:9px 20px}.half:first-of-type{flex:1.5}.logo{padding:9px 14px}.logo svg{height:26px}header{padding-inline:4vw}
-.hero,.house{padding-bottom:104px}.frame::after,.house .frame::after,.case .frame::after{background:linear-gradient(#04120d4d,#04120d33 30%,#04120df2 78%)!important}.house{align-items:flex-end;padding-top:110px}.cap{left:6vw;right:6vw;bottom:30px}
+:is(.hero,.house){--cap:74px;padding-bottom:calc(var(--cap) + 30px)}.frame::after,.house .frame::after,.case .frame::after{background:linear-gradient(#04120d4d,#04120d33 30%,#04120df2 78%)!important}.house{align-items:flex-end;padding-top:110px}.cap{left:6vw;right:6vw}
 .pin.ts{height:340vh}.dev{height:auto;width:66vw;top:43%}.huge{font-size:60vw;top:30%}.words{bottom:11vh;height:120px}.halo{width:130vw}
 .battery .stick{grid-template:auto 1fr auto/1fr;padding:92px 6vw 28px;gap:10px}.bl{display:grid;grid-template-columns:1fr auto;align-items:end;width:100%}.bl h2{margin:0}.bl p{font-size:16px;margin:0;grid-column:1/-1;text-align:right}.num b{font-size:58px}.bl h2{font-size:27px;padding-bottom:6px}.towers{height:100%;min-height:0;align-self:end}.br{width:100%}
 .stage{display:block;height:auto;padding:0 0 60px}.photo{position:sticky;z-index:3;top:0;height:50vh;border-radius:0 0 32px 32px}.side{padding:26px 6vw 0}.tabs{margin-bottom:22px}.act{min-height:230px}
